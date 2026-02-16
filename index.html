@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Event Management System</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { darkMode: 'class' }
+</script>
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-white transition duration-500">
+
+<!-- NAVBAR -->
+<nav class="fixed w-full bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl shadow z-50">
+<div class="container mx-auto px-6 py-4 flex justify-between items-center">
+<h1 class="text-2xl font-bold text-indigo-600">EventPro 2026</h1>
+
+<div class="hidden md:flex space-x-6">
+<a href="#about">About</a>
+<a href="#features">Features</a>
+<a href="#speakers">Speakers</a>
+<a href="#gallery">Gallery</a>
+<a href="#register">Register</a>
+<a href="#dashboard">Dashboard</a>
+</div>
+
+<div class="flex space-x-3">
+<button onclick="toggleDark()" class="bg-indigo-600 text-white px-3 py-1 rounded">🌙</button>
+<button onclick="toggleMenu()" class="md:hidden text-2xl">☰</button>
+<button onclick="openAuth()" class="bg-green-600 text-white px-3 py-1 rounded">Login</button>
+</div>
+</div>
+
+<div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-800 px-6 pb-4">
+<a href="#about" class="block py-2">About</a>
+<a href="#features" class="block py-2">Features</a>
+<a href="#speakers" class="block py-2">Speakers</a>
+<a href="#gallery" class="block py-2">Gallery</a>
+<a href="#register" class="block py-2">Register</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="min-h-screen flex items-center justify-center bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white px-6">
+<div data-aos="zoom-in" class="bg-white/10 backdrop-blur-xl p-12 rounded-3xl shadow-2xl text-center">
+<h1 class="text-5xl font-bold mb-6">Smart Event Management</h1>
+<p class="mb-6">B.Tech Final Year Major Project</p>
+<div id="countdown" class="flex justify-center space-x-6 text-xl font-bold mb-8"></div>
+<a href="#register" class="bg-white text-indigo-600 px-8 py-3 rounded-full font-semibold hover:scale-110 transition">
+Register Now
+</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 text-center px-6">
+<h2 class="text-3xl font-bold mb-6" data-aos="fade-up">About The System</h2>
+<p class="max-w-3xl mx-auto" data-aos="fade-up">
+Complete Event Management System with Registration, Payment, Admin Dashboard & Analytics.
+</p>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-20 bg-gray-200 dark:bg-gray-800 text-center px-6">
+<h2 class="text-3xl font-bold mb-10" data-aos="fade-up">Key Features</h2>
+<div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+<div data-aos="fade-up" class="bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-xl">
+<h3 class="font-bold text-xl mb-3">Login & Signup</h3>
+<p>Secure authentication interface</p>
+</div>
+<div data-aos="fade-up" data-aos-delay="200" class="bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-xl">
+<h3 class="font-bold text-xl mb-3">Razorpay Payment</h3>
+<p>Integrated demo payment system</p>
+</div>
+<div data-aos="fade-up" data-aos-delay="400" class="bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-xl">
+<h3 class="font-bold text-xl mb-3">Admin Dashboard</h3>
+<p>Event analytics and statistics</p>
+</div>
+</div>
+</section>
+
+<!-- SPEAKERS -->
+<section id="speakers" class="py-20 bg-white dark:bg-gray-900 text-center px-6">
+<h2 class="text-3xl font-bold mb-12" data-aos="fade-up">Meet Our Speakers</h2>
+
+<div class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+
+<div data-aos="zoom-in" class="bg-white/70 dark:bg-gray-800 p-8 rounded-3xl shadow-2xl backdrop-blur-xl hover:scale-105 transition">
+<img src="https://images.unsplash.com/photo-1560250097-0b93528c311a"
+class="w-32 h-32 mx-auto rounded-full object-cover mb-6 border-4 border-indigo-600">
+<h3 class="text-xl font-bold">Dr. Rajesh Sharma</h3>
+<p class="text-indigo-600 font-semibold">AI Research Scientist</p>
+<p class="mt-4 text-sm">Expert in Artificial Intelligence & Machine Learning.</p>
+</div>
+
+<div data-aos="zoom-in" data-aos-delay="200" class="bg-white/70 dark:bg-gray-800 p-8 rounded-3xl shadow-2xl backdrop-blur-xl hover:scale-105 transition">
+<img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2"
+class="w-32 h-32 mx-auto rounded-full object-cover mb-6 border-4 border-pink-600">
+<h3 class="text-xl font-bold">Ms. Priya Patel</h3>
+<p class="text-pink-600 font-semibold">Full Stack Developer</p>
+<p class="mt-4 text-sm">Industry expert in MERN stack and cloud applications.</p>
+</div>
+
+<div data-aos="zoom-in" data-aos-delay="400" class="bg-white/70 dark:bg-gray-800 p-8 rounded-3xl shadow-2xl backdrop-blur-xl hover:scale-105 transition">
+<img src="https://images.unsplash.com/photo-1556157382-97eda2f9e2bf"
+class="w-32 h-32 mx-auto rounded-full object-cover mb-6 border-4 border-green-600">
+<h3 class="text-xl font-bold">Mr. Amit Verma</h3>
+<p class="text-green-600 font-semibold">Cyber Security Analyst</p>
+<p class="mt-4 text-sm">Specialist in Ethical Hacking & Network Security.</p>
+</div>
+
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="py-20 bg-gray-100 dark:bg-gray-800 text-center px-6">
+<h2 class="text-3xl font-bold mb-10" data-aos="fade-up">Event Gallery</h2>
+
+<div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+<img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b"
+class="rounded-xl shadow-lg hover:scale-105 transition">
+<img src="https://images.unsplash.com/photo-1511578314322-379afb476865"
+class="rounded-xl shadow-lg hover:scale-105 transition">
+<img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30"
+class="rounded-xl shadow-lg hover:scale-105 transition">
+</div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="py-20 text-center px-6">
+<h2 class="text-3xl font-bold mb-8">Register & Pay</h2>
+
+<div class="max-w-lg mx-auto bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl space-y-4">
+<input type="text" placeholder="Full Name" class="w-full p-3 border rounded-lg">
+<input type="email" placeholder="Email" class="w-full p-3 border rounded-lg">
+<input type="text" placeholder="College" class="w-full p-3 border rounded-lg">
+
+<button onclick="payNow()" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+Pay ₹500 & Register
+</button>
+</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="dashboard" class="py-20 bg-indigo-600 text-white text-center">
+<h2 class="text-3xl font-bold mb-10">Admin Dashboard (UI)</h2>
+<div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+<div class="bg-white/20 p-6 rounded-xl backdrop-blur-lg">
+<h3 class="text-4xl font-bold">500+</h3>
+<p>Total Participants</p>
+</div>
+<div class="bg-white/20 p-6 rounded-xl backdrop-blur-lg">
+<h3 class="text-4xl font-bold">₹2,50,000</h3>
+<p>Total Revenue</p>
+</div>
+<div class="bg-white/20 p-6 rounded-xl backdrop-blur-lg">
+<h3 class="text-4xl font-bold">15</h3>
+<p>Events Conducted</p>
+</div>
+</div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div id="authModal" class="fixed inset-0 bg-black/50 hidden flex justify-center items-center">
+<div class="bg-white dark:bg-gray-800 p-8 rounded-xl w-96 space-y-4">
+<h2 class="text-2xl font-bold text-center">Login</h2>
+<input type="email" placeholder="Email" class="w-full p-2 border rounded">
+<input type="password" placeholder="Password" class="w-full p-2 border rounded">
+<button class="w-full bg-indigo-600 text-white py-2 rounded">Login</button>
+<button onclick="closeAuth()" class="w-full text-red-500">Close</button>
+</div>
+</div>
+
+<footer class="bg-gray-900 text-white text-center py-6">
+© 2026 Smart Event Management | B.Tech Major Project
+</footer>
+
+<script>
+AOS.init({duration:1000, once:true});
+
+function toggleDark(){ document.documentElement.classList.toggle("dark"); }
+function toggleMenu(){ document.getElementById("mobileMenu").classList.toggle("hidden"); }
+function openAuth(){ document.getElementById("authModal").classList.remove("hidden"); }
+function closeAuth(){ document.getElementById("authModal").classList.add("hidden"); }
+
+const eventDate = new Date("March 25, 2026 10:00:00").getTime();
+setInterval(()=>{
+const now = new Date().getTime();
+const distance = eventDate - now;
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+document.getElementById("countdown").innerHTML =
+`<div>${days}d</div><div>${hours}h</div><div>${minutes}m</div><div>${seconds}s</div>`;
+},1000);
+
+function payNow(){
+var options = {
+key: "rzp_test_1234567890",
+amount: 50000,
+currency: "INR",
+name: "EventPro 2026",
+description: "Event Registration Fee",
+handler: function (response){
+alert("Payment Successful! ID: " + response.razorpay_payment_id);
+}
+};
+var rzp = new Razorpay(options);
+rzp.open();
+}
+</script>
+
+</body>
+</html>
